@@ -629,3 +629,20 @@ body { font-size: 18px; }
   .service p { font-size: 16px; }
   .btn { font-size: 13px; letter-spacing: .14em; }
 }
+
+/* ---------- Hero: breiteres Bild, ganze Hände sichtbar ---------- */
+@media (min-width: 901px) {
+  .hero__grid { grid-template-columns: .92fr 1.08fr; }
+  .hero__visual { height: clamp(440px, 62vh, 580px); }
+}
+.hero__arch { left: 50%; bottom: auto; height: auto; width: min(82%, 430px); margin-left: calc(min(82%, 430px) / -2); aspect-ratio: 3 / 4; border-radius: 50% 50% 0 0 / 24% 24% 0 0; }
+.hero__arch img { object-position: 50% 50%; }
+.hero__badge { right: -5%; bottom: 2%; width: clamp(100px, 9vw, 130px); }
+.hero__orb { left: -9%; bottom: 2%; width: clamp(96px, 9vw, 130px); }
+@media (max-width: 900px) {
+  .hero__visual { height: auto; aspect-ratio: 3 / 4; width: 76%; }
+  .hero__arch { width: 100%; margin-left: -50%; top: 0; }
+  .hero__orb { left: -3%; }
+  .hero__badge { right: -2%; }
+}
+@media (max-width: 560px) { .hero__badge text { font-size: 12.5px; letter-spacing: .2em; } }
