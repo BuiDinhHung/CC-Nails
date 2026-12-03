@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=20261203d">
+  <link rel="stylesheet" href="css/styles.css?v=20261203e">
 </head>
 <body>
 
@@ -151,11 +151,11 @@
             <li class="reveal"><span class="pillars__n">I</span><strong>Handarbeit</strong><span>Jedes Design entsteht individuell – von feinen Linien bis zur 3D-Blüte.</span></li>
             <li class="reveal"><span class="pillars__n">II</span><strong>Hygiene</strong><span>Saubere Instrumente und ein gepflegter Arbeitsplatz für jede Kundin.</span></li>
             <li class="reveal"><span class="pillars__n">III</span><strong>Beratung</strong><span>Ehrliche Empfehlungen zu Form, Länge und Farbe – passend zu Ihrem Alltag.</span></li>
-            <li class="reveal pillars__price" id="preise"><span class="pillars__n">IV</span><strong>Preisliste</strong><span>Alle Behandlungen und Preise auf einen Blick – zum Vergrössern antippen.</span>
-              <a class="price-thumb" href="assets/img/preisliste.jpg?v=2" target="_blank" rel="noopener" aria-label="Preisliste in voller Grösse öffnen">
-                <img src="assets/img/preisliste-sm.jpg?v=2" width="640" height="611" loading="lazy" alt="Preisliste von CC Nails: Hände &amp; Füsse, Maniküre, Pediküre, Extras und Wimpern">
-                <span>Preisliste ansehen →</span>
-              </a>
+            <li class="reveal pillars__price" id="preise"><span class="pillars__n">IV</span><strong>Preisliste</strong><span>Transparente Preise für Hände, Füsse und Wimpern – alles auf einen Blick.</span>
+              <button type="button" class="price-cta" data-price-open aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                <span>Preisliste öffnen</span>
+              </button>
             </li>
           </ul>
         </div>
@@ -231,7 +231,7 @@
         </div>
 
         <div class="services__foot reveal">
-          <p>Alle Preise finden Sie in unserer <a class="link-under" href="assets/img/preisliste.jpg?v=2" target="_blank" rel="noopener"><em>Preisliste</em></a> – wir beraten Sie gerne persönlich.</p>
+          <p>Alle Preise finden Sie in unserer <button type="button" class="link-under" data-price-open aria-haspopup="dialog"><em>Preisliste</em></button> – wir beraten Sie gerne persönlich.</p>
           <div class="services__cta">
             <a class="btn btn--gold magnetic" href="https://wa.me/41783246299" target="_blank" rel="noopener"><span>Via WhatsApp</span></a>
             <a class="btn btn--ghost magnetic" href="tel:+41715544211"><span>Anrufen</span></a>
@@ -439,6 +439,22 @@
     </div>
   </footer>
 
+  <!-- ============ PREISLISTE (Popup) ============ -->
+  <dialog class="price-modal" id="priceModal" aria-labelledby="priceTitle">
+    <div class="price-modal__box">
+      <header class="price-modal__head">
+        <h2 id="priceTitle">Preisliste</h2>
+        <button type="button" class="price-modal__close" data-price-close aria-label="Preisliste schliessen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </header>
+      <div class="price-modal__body" id="priceBody">
+        <img id="priceImg" data-src="assets/img/preisliste.jpg?v=2" width="1600" height="1527" alt="Preisliste von CC Nails: Hände &amp; Füsse, Maniküre, Pediküre, Extras, Wimpern und Entfernen">
+      </div>
+      <p class="price-modal__hint">Zum Vergrössern auf das Bild tippen</p>
+    </div>
+  </dialog>
+
   <!-- ============ LIGHTBOX ============ -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht" hidden>
     <button class="lb__close" id="lbClose" aria-label="Schliessen">
@@ -456,6 +472,6 @@
     </button>
   </div>
 
-  <script src="js/main.js?v=20261126c" defer></script>
+  <script src="js/main.js?v=20261203e" defer></script>
 </body>
 </html>

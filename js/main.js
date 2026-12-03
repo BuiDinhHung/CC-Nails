@@ -398,6 +398,36 @@
     x0 = null;
   });
 
+  /* ---------- Preisliste popup ---------- */
+  const pm = $('#priceModal');
+  if (pm && pm.showModal) {
+    const pImg = $('#priceImg'), pBody = $('#priceBody');
+    let pFocus = null;
+    const pClose = () => { pm.close(); };
+    $$('[data-price-open]').forEach((b) => b.addEventListener('click', () => {
+      if (!pImg.src) pImg.src = pImg.dataset.src;
+      pFocus = b;
+      pm.classList.remove('is-zoom');
+      pm.showModal();
+      document.body.style.overflow = 'hidden';
+      pBody.scrollTop = 0;
+    }));
+    pm.addEventListener('close', () => { document.body.style.overflow = ''; if (pFocus) pFocus.focus(); });
+    $$('[data-price-close]', pm).forEach((b) => b.addEventListener('click', pClose));
+    pm.addEventListener('click', (e) => { if (e.target === pm) pClose(); });
+    pImg.addEventListener('click', (e) => {
+      const r = pImg.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      pm.classList.toggle('is-zoom');
+      if (pm.classList.contains('is-zoom')) requestAnimationFrame(() => {
+        pBody.scrollLeft = fx * pImg.offsetWidth - pBody.clientWidth / 2;
+        pBody.scrollTop = fy * pImg.offsetHeight - pBody.clientHeight / 2;
+      });
+    });
+  } else if (pm) {
+    $$('[data-price-open]').forEach((b) => b.addEventListener('click', () => window.open('assets/img/preisliste.jpg?v=2', '_blank')));
+  }
+
   /* ---------- Opening hours: today + open/closed (Swiss time) ---------- */
   try {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());

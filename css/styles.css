@@ -590,11 +590,40 @@ p { margin: 0 0 1.1em; }
 
 /* ---------- Preisliste (Studio, Punkt IV) ---------- */
 .pillars { grid-template-columns: repeat(2, 1fr); }
-.price-thumb { display: grid; gap: 10px; margin-top: 6px; color: var(--gold-deep); font-weight: 600; letter-spacing: .04em; }
-.price-thumb img { width: 100%; height: auto; border: 1px solid var(--gold); box-shadow: 0 20px 40px -24px rgba(48, 34, 25, .55); transition: transform .5s var(--ease); }
-.price-thumb:hover img, .price-thumb:focus-visible img { transform: translateY(-3px); }
-.price-thumb span { border-bottom: 1px solid currentColor; justify-self: start; }
-.link-under { color: inherit; border-bottom: 1px solid currentColor; }
+.link-under { color: inherit; font: inherit; padding: 0; background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; }
+
+/* Auffälliger Preisliste-Button */
+.price-cta {
+  position: relative; overflow: hidden; isolation: isolate; justify-self: start; margin-top: 8px;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px 0 22px;
+  border-radius: 999px; background: var(--espresso); color: var(--gold-light);
+  font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  box-shadow: 0 0 0 0 rgba(184, 138, 74, .55), 0 16px 30px -16px rgba(48, 34, 25, .7);
+  animation: pricePulse 2.6s var(--ease) infinite; transition: transform .35s var(--ease), background-color .35s;
+}
+.price-cta svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.price-cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; transform: skewX(-20deg);
+  background: linear-gradient(100deg, transparent, rgba(232, 200, 140, .45), transparent); animation: priceSweep 3.2s ease-in-out infinite; }
+.price-cta:hover, .price-cta:focus-visible { transform: translateY(-2px); background: var(--espresso-deep, #22170f); }
+@keyframes pricePulse { 0% { box-shadow: 0 0 0 0 rgba(184, 138, 74, .55), 0 16px 30px -16px rgba(48, 34, 25, .7); } 70%, 100% { box-shadow: 0 0 0 14px rgba(184, 138, 74, 0), 0 16px 30px -16px rgba(48, 34, 25, .7); } }
+@keyframes priceSweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+
+/* Preisliste-Popup */
+.price-modal { width: min(960px, 94vw); max-height: 92dvh; padding: 0; border: 1px solid var(--gold); background: #2a1d14; color: var(--ivory); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8); }
+.price-modal::backdrop { background: rgba(34, 23, 15, .82); backdrop-filter: blur(3px); }
+.price-modal[open] { animation: priceIn .45s var(--ease-out) both; }
+@keyframes priceIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.price-modal__box { display: grid; grid-template-rows: auto 1fr auto; max-height: 92dvh; }
+.price-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 26px; border-bottom: 1px solid rgba(184, 138, 74, .35); }
+.price-modal__head h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--gold-light); }
+.price-modal__close { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(184, 138, 74, .5); color: var(--ivory); background: none; cursor: pointer; }
+.price-modal__close:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.price-modal__close svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+.price-modal__body { overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.price-modal__body img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.price-modal.is-zoom .price-modal__body img { width: 220%; max-width: none; cursor: zoom-out; }
+.price-modal__hint { margin: 0; padding: 10px 16px; text-align: center; font-size: 14px; color: var(--on-dark-soft, rgba(247, 241, 232, .75)); border-top: 1px solid rgba(184, 138, 74, .25); }
+@media (prefers-reduced-motion: reduce) { .price-cta, .price-cta::after { animation: none; } }
 
 /* ---------- Google-Bewertung ---------- */
 .review { margin-top: 44px; padding: 28px 30px; border: 1px solid rgba(184, 138, 74, .45); display: grid; gap: 12px; justify-items: start; }
