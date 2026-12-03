@@ -587,3 +587,45 @@ p { margin: 0 0 1.1em; }
   .intro { display: none; }
   .marquee__track { animation: none; }
 }
+
+/* ---------- Preisliste (Studio, Punkt IV) ---------- */
+.pillars { grid-template-columns: repeat(2, 1fr); }
+.price-thumb { display: grid; gap: 10px; margin-top: 6px; color: var(--gold-deep); font-weight: 600; letter-spacing: .04em; }
+.price-thumb img { width: 100%; height: auto; border: 1px solid var(--gold); box-shadow: 0 20px 40px -24px rgba(48, 34, 25, .55); transition: transform .5s var(--ease); }
+.price-thumb:hover img, .price-thumb:focus-visible img { transform: translateY(-3px); }
+.price-thumb span { border-bottom: 1px solid currentColor; justify-self: start; }
+.link-under { color: inherit; border-bottom: 1px solid currentColor; }
+
+/* ---------- Google-Bewertung ---------- */
+.review { margin-top: 44px; padding: 28px 30px; border: 1px solid rgba(184, 138, 74, .45); display: grid; gap: 12px; justify-items: start; }
+.review__stars { margin: 0; font-size: 22px; letter-spacing: .2em; color: var(--gold-light); }
+.review__text { margin: 0; font-size: 18px; color: var(--on-dark); }
+
+/* ---------- Bessere Lesbarkeit: grössere Schrift ---------- */
+body { font-size: 18px; }
+.eyebrow { font-size: 13px; }
+.btn { font-size: 13.5px; }
+.btn--nav { font-size: 12.5px; }
+.nav__links a { font-size: 13.5px; }
+.link-gold { font-size: 15px; }
+.lead { font-size: clamp(22px, 2.1vw, 27px); }
+.hero__lead { font-size: 19px; }
+.hero__bar > div { font-size: 16px; }
+.hero__bar-k { font-size: 12px; }
+.pillars li { font-size: 16px; }
+.service p { font-size: 17px; }
+.services__foot p { font-size: 25px; }
+.sig-card p { font-size: 12.5px; }
+.filter { font-size: 12.5px; }
+.contact__lead { font-size: 19px; }
+.details dt { font-size: 12px; }
+.details dd { font-size: 17px; }
+.open-state { font-size: 11px; }
+.mobile-menu__foot p { font-size: 16px; }
+.footer__links a { font-size: 13.5px; }
+.footer__meta { font-size: 13.5px; }
+.lb__figure figcaption { font-size: 12.5px; }
+@media (max-width: 560px) {
+  .service p { font-size: 16px; }
+  .btn { font-size: 13px; letter-spacing: .14em; }
+}
